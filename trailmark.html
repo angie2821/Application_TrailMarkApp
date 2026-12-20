@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trailmark</title>
+    <link rel="stylesheet" href="trailstyle.css">
+</head>
+<body>
+    
+    <!-- 1. THE BACKGROUND IMAGE -->
+    <div class="hero-bg"></div>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-text">
+            <h1>Trailmark</h1>
+        </div>
+    </section>
+
+    <!-- 3. MAIN UI SECTION -->
+    <div class="ui-section">
+        
+        <!-- MAIN VIEW (Log & Stats) -->
+        <div id="main-view" class="view active">
+            
+            <!-- Personal Best Banner -->
+            <div id="personal-best-banner" class="pb-banner hidden">
+                <span class="pb-label">Longest Hike</span>
+                <span class="pb-value" id="pb-value">0.0 mi</span>
+                <span class="pb-trail" id="pb-trail"></span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-total-hikes">0</span>
+                    <span class="stat-label">Total Hikes</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-total-miles">0.0</span>
+                    <span class="stat-label">Total Miles</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-unique-trails">0</span>
+                    <span class="stat-label">Trails Visited</span>
+                </div>
+                <div class="stat-card highlight-card">
+                    <span class="stat-value" id="stat-personal-best">0.0</span>
+                    <span class="stat-label">Personal Best</span>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-bar">
+                <input type="text" id="filter-name" placeholder="Filter by trail name..." oninput="renderLog()">
+                <select id="filter-year" onchange="renderLog()">
+                    <option value="">All Years</option>
+                </select>
+                <select id="filter-month" onchange="renderLog()">
+                    <option value="">All Months</option>
+                </select>
+            </div>
+
+            <div class="log-header">
+                <h2>Your Trail Log</h2>
+                <button class="btn-add" onclick="openForm()">+ Log a Hike</button>
+            </div>
+
+            <div id="log-list" class="log-grid"></div>
+
+            <!-- Monthly Summary -->
+            <div class="monthly-summary">
+                <h2>Monthly Mileage</h2>
+                <div id="monthly-bars" class="bars-container"></div>
+            </div>
+        </div>
+
+        <!-- FORM VIEW (Add/Edit) -->
+        <div id="form-view" class="view">
+            <header class="form-header">
+                <button class="btn-back" onclick="closeForm()">Back</button>
+                <h2 id="form-title">Log a New Hike</h2>
+            </header>
+
+            <form id="hike-form" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" id="edit-id" value="">
+                
+                <div class="form-group">
+                    <label for="trail-name">Trail Name</label>
+                    <input type="text" id="trail-name" required placeholder="e.g. Bear Creek Loop">
+                </div>
+
+                <div class="form-group">
+                    <label for="distance">Distance (Miles)</label>
+                    <input type="number" id="distance" step="0.1" min="0.1" required placeholder="e.g. 3.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="note">Note (Optional)</label>
+                    <textarea id="note" rows="3" placeholder="How was the weather? Any wildlife?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo">Photo (Optional)</label>
+                    <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)">
+                    <div id="photo-preview-container" class="hidden">
+                        <img id="photo-preview" alt="Photo preview">
+                        <button type="button" class="btn-remove-photo" onclick="removePhoto()">Remove</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-save">Save Hike</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CUSTOM DELETE MODAL -->
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Delete Hike?</h3>
+            <p>Are you sure you want to delete this hike? This cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn-confirm-delete" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="trailapp.js"></script>
+</body>
+</html>
